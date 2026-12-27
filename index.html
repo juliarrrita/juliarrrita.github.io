@@ -26,20 +26,23 @@ header{display:grid;grid-template-columns:1fr auto;gap:4px 24px}
 .bio{grid-column:1/-1}
 main{place-self:center;text-align:center}
 footer{display:grid;grid-template-columns:repeat(3,211px) 1fr auto;align-items:end}
-footer h2,footer button{align-self:start}
+footer h2,.legal{align-self:start}
+.legal{display:grid;justify-items:end}
 footer span{display:block;font-size:11px;text-transform:uppercase}
 footer button{background:none;border:0;cursor:pointer;text-transform:uppercase}
 time{font-variant-numeric:tabular-nums}
 .mark{width:96px;display:block;overflow:visible;margin:0 auto 28px}
-#impressum{margin:auto;inset:0;width:min(343px,calc(100vw - 32px));height:fit-content;border:0;border-radius:10px;background:var(--ink);color:#e9ece8;padding:14px 16px 16px;text-align:left;}
-#impressum::backdrop{background:rgb(255 255 255/.75)}
-#impressum .top{display:flex;justify-content:space-between;margin-bottom:28px}
-#impressum button{background:none;border:0;cursor:pointer;padding:8px;margin:-8px}
-#impressum p+p{margin-top:20px}
+.panel{margin:auto;inset:0;width:min(343px,calc(100vw - 30px));height:fit-content;max-height:calc(100svh - 48px);overflow:auto;border:0;border-radius:10px;background:var(--ink);color:#e9ece8;padding:14px 16px 16px}
+#datenschutz{width:min(560px,calc(100vw - 30px))}
+.panel::backdrop{background:rgb(255 255 255/.75)}
+.top{display:flex;justify-content:space-between;margin-bottom:28px}
+.panel button{background:none;border:0;cursor:pointer;padding:8px;margin:-8px}
+.panel p+p{margin-top:20px}
+.panel a{text-decoration:underline}
 @media(max-width:860px){
 footer{grid-template-columns:1fr 1fr;gap:16px}
 footer h2{grid-column:1/-1}
-footer button{justify-self:start;align-self:end}
+.legal{justify-items:start;align-self:end}
 }
 </style>
 </head>
@@ -65,13 +68,28 @@ footer button{justify-self:start;align-self:end}
 <p><span>Email</span><a href="mailto:juliarrrita@gmail.com">juliarrrita@gmail.com</a></p>
 <p><span>IG</span><a href="https://www.instagram.com/juliarrrita/">@juliarrrita</a></p>
 <p><span>LinkedIn</span><a href="https://www.linkedin.com/in/juliarrrita/">juliarrrita</a></p>
-<button popovertarget="impressum">Impressum</button>
+<div class="legal"><button popovertarget="impressum">Impressum</button><button popovertarget="datenschutz">Datenschutz</button></div>
 </footer>
-<div id="impressum" popover lang="de">
-<div class="top"><h2 style="font:inherit">Impressum</h2><button popovertarget="impressum" popovertargetaction="hide" lang="en">Close</button></div>
-<!-- Fill in the address and phone before publishing -->
-<p>Angaben gemäß § 5 DDG<br>Julia Selezneva<br>[Straße und Hausnummer]<br>[PLZ] Berlin</p>
-<p>juliarrrita@gmail.com<br>[Telefonnummer]</p>
+<div id="impressum" class="panel" popover lang="de">
+<div class="top"><h2>Impressum</h2><button popovertarget="impressum" popovertargetaction="hide" lang="en">Close</button></div>
+<!-- ↓↓↓ HIER ADRESSE UND TELEFON EINTRAGEN ↓↓↓ -->
+<p>Angaben gemäß § 5 DDG<br>
+Julia Selezneva<br>
+Torstraße 162<br>
+10115 Berlin</p>
+<p>juliarrrita@gmail.com<br>
+<a href="tel:+4915231658074" style="text-decoration:none">+49 1523 1658074</a></p>
+<!-- ↑↑↑ -->
+</div>
+<div id="datenschutz" class="panel" popover lang="de">
+<div class="top"><h2>Datenschutz</h2><button popovertarget="datenschutz" popovertargetaction="hide" lang="en">Close</button></div>
+<p>Verantwortlich<br>Julia Selezneva, Anschrift siehe Impressum<br>juliarrrita@gmail.com</p>
+<p>Hosting<br>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Verbindungsdaten. Die IP-Adresse wird von GitHub aus Sicherheitsgründen protokolliert und gespeichert. Ich habe auf diese Protokolle keinen Zugriff.</p>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist die sichere und zuverlässige Bereitstellung der Website. Daten können in die USA übertragen werden. GitHub ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Zur Speicherdauer und Verarbeitung: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+<p>Kontakt per E-Mail<br>Wenn Sie mir schreiben, verarbeite ich Ihre Angaben, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b oder f DSGVO). Ich lösche sie, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen. Mein E-Mail-Anbieter ist Google (Gmail).</p>
+<p>Cookies und Tracking<br>Diese Website setzt keine Cookies, nutzt keine Analysedienste und lädt keine Schriften von Drittanbietern. Instagram und LinkedIn sind nur verlinkt. Daten gehen erst dorthin, wenn Sie den Link anklicken.</p>
+<p>Ihre Rechte<br>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Einer Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen. Sie können sich außerdem bei einer Datenschutzaufsichtsbehörde beschweren, in Berlin bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
+<p>Stand: Dezember 2026</p>
 </div>
 <script>
 const t=document.getElementById('t'),
